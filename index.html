@@ -3,80 +3,82 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IDEA RADAR</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100e19;color:white;font-family:Arial,sans-serif;padding:22px}
-header{font-size:25px;font-weight:900;color:#a78bfa;margin:12px 0 35px}
-h1{font-size:34px;line-height:1.1}
-p{color:#aaa}
-.panel{background:#211d30;padding:20px;border-radius:18px;margin:20px 0}
-label{display:block;margin:12px 0 8px}
-select,button{width:100%;padding:15px;border-radius:11px;border:0;font-size:16px}
-select{background:#342d49;color:white}
-button{background:#8b5cf6;color:white;font-weight:bold;margin-top:15px}
-.idea{background:#211d30;padding:17px;border-radius:14px;margin:14px 0}
-.idea h3{color:#c4b5fd}
-.small{font-size:13px;color:#aaa}
+body{margin:0;background:#0b0b16;color:white;font-family:Arial,sans-serif;padding:22px}
+header{text-align:center;padding:25px 0}
+h1{font-size:38px;margin:0;color:#a78bfa}
+header p{color:#aaa}
+main{max-width:650px;margin:auto}
+.panel,.idea{background:#19182a;border:1px solid #34304e;border-radius:16px;padding:18px;margin:15px 0}
+label{display:block;margin:12px 0 7px;color:#c4b5fd}
+select,button{width:100%;padding:14px;border-radius:10px;border:0;font-size:16px}
+select{background:#29263d;color:white}
+button{background:#8b5cf6;color:white;font-weight:bold;margin-top:12px;cursor:pointer}
+button:active{opacity:.8}
+.idea h3{color:#c4b5fd;margin-top:0}
+.idea p{line-height:1.5;color:#ddd}
+.tag{color:#a78bfa;font-size:12px;font-weight:bold}
+.copy{background:#34304e}
+footer{text-align:center;color:#777;margin:35px 0}
 </style>
 </head>
 <body>
-<header>◈ IDEA RADAR</header>
-<p class="small">TON ASSISTANT DE CRÉATION TIKTOK</p>
-<h1>Trouve ta prochaine vidéo virale.</h1>
-<p>Des idées et des scripts pour tes vidéos gaming.</p>
-<div class="panel">
-<label for="game">Choisis ton jeu</label>
+<header>
+<h1>⚡ IDEA RADAR</h1>
+<p>Des idées TikTok gaming qui attirent l'attention.</p>
+</header>
+<main>
+<section class="panel">
+<label for="game">🎮 Choisis ton jeu</label>
 <select id="game">
-<option>Fortnite</option>
-<option>Roblox</option>
-<option>Minecraft</option>
-<option>Brawl Stars</option>
+<option value="Fortnite">Fortnite</option>
+<option value="Roblox">Roblox</option>
+<option value="Minecraft">Minecraft</option>
+<option value="Brawl Stars">Brawl Stars</option>
 </select>
-<button onclick="generate()">GÉNÉRER MES IDÉES</button>
-</div>
+<button onclick="generate()">GÉNÉRER 10 IDÉES ⚡</button>
+</section>
 <div id="results"></div>
+</main>
+<footer>IDEA RADAR • Version 2 • Gratuit</footer>
 <script>
-const concepts=[
-["Le défi impossible","Tente un défi que très peu de joueurs réussissent."],
-["3 erreurs à éviter","Présente trois erreurs que font souvent les débutants."],
-["Le secret caché","Montre une astuce peu connue dans le jeu."],
-["Avant / après","Compare un joueur débutant et un joueur expérimenté."],
-["Le test ultime","Teste une technique populaire et donne ton verdict."],
-["Tu préfères quoi ?","Propose deux choix difficiles à ta communauté."],
-["Le meilleur conseil","Donne une astuce utile en moins de 20 secondes."],
-["Le moment incroyable","Présente une action surprenante de ta partie."],
-["Mythe ou réalité ?","Vérifie une affirmation connue sur le jeu."],
-["Le classement","Classe trois objets, personnages ou stratégies."]
+const templates=[
+["Le défi impossible","Et si je tentais quelque chose que personne n'ose faire ?","Présente le défi, montre tes tentatives et termine par le résultat."],
+["3 erreurs à éviter","Tu fais sûrement cette erreur sans le savoir !","Présente trois erreurs avec une démonstration rapide pour chacune."],
+["Le test ultime","J'ai testé cette astuce pour voir si elle fonctionne vraiment.","Montre l'astuce, teste-la et révèle le résultat."],
+["Personne ne s'y attend","Attends la fin, le résultat est incroyable !","Commence par le résultat mystérieux puis explique comment tu l'as obtenu."],
+["Débutant contre expert","Qui va réussir le plus rapidement ?","Compare les deux façons de jouer avec un résultat final."],
+["Le secret caché","Peu de joueurs connaissent cette technique.","Montre où trouver la technique et comment l'utiliser."],
+["Une seule chance","Je n'ai droit qu'à un seul essai !","Annonce la règle, montre la tentative et révèle si tu réussis."],
+["Le classement","Voici mon top 3 des choses à connaître.","Présente trois éléments du moins impressionnant au meilleur."],
+["Le challenge des abonnés","Est-ce que ce défi est vraiment possible ?","Présente un défi et invite les spectateurs à proposer le prochain."],
+["La transformation","Regarde la différence avant et après !","Montre le point de départ, les étapes et le résultat final."],
+["Le mythe ou la réalité","Tout le monde dit que c'est impossible.","Teste l'affirmation et donne ton verdict."],
+["Le moment inattendu","Je ne pensais vraiment pas que ça allait arriver.","Raconte une situation surprenante avec une conclusion."]
 ];
 function generate(){
 const game=document.getElementById("game").value;
-const box=document.getElementById("results");
-box.innerHTML="<h2>TES 10 IDÉES POUR "+game.toUpperCase()+"</h2>";
-concepts.forEach((item,i)=>{
-const hook="Tu fais sûrement cette erreur sur "+game+" !";
-const script=hook+" Aujourd'hui, je te montre : "+item[1]+" Abonne-toi pour d'autres astuces.";
-const div=document.createElement("div");
-div.className="idea";
-const title=document.createElement("h3");
-title.textContent=(i+1)+". "+item[0];
-const desc=document.createElement("p");
-desc.textContent=item[1];
-const hookText=document.createElement("p");
-hookText.innerHTML="<b>HOOK :</b> "+hook;
-const scriptText=document.createElement("p");
-scriptText.innerHTML="<b>SCRIPT :</b> "+script;
-const copy=document.createElement("button");
-copy.textContent="COPIER LE SCRIPT";
-copy.onclick=()=>{
-if(navigator.clipboard && navigator.clipboard.writeText){
-navigator.clipboard.writeText(script).then(()=>copy.textContent="COPIÉ !");
-}else{copy.textContent="Copie non disponible";}
-};
-div.append(title,desc,hookText,scriptText,copy);
-box.appendChild(div);
-});
+let shuffled=[...templates].sort(()=>Math.random()-.5).slice(0,10);
+document.getElementById("results").innerHTML=shuffled.map((item,i)=>`
+<article class="idea">
+<span class="tag">IDÉE ${i+1} • ${game.toUpperCase()}</span>
+<h3>${item[0]}</h3>
+<p><b>🎣 Accroche :</b> ${item[1]}</p>
+<p><b>🎬 Concept :</b> ${item[2]}</p>
+<p><b>📝 Script :</b> Salut ! Aujourd'hui sur ${game}, ${item[1]} ${item[2]} Tu tenterais ce défi ? Dis-le en commentaire !</p>
+<button class="copy" onclick="copyScript(this)">📋 Copier le script</button>
+</article>`).join("");
+}
+function copyScript(btn){
+const text=btn.parentElement.innerText.replace(/📋 Copier le script/,"");
+if(navigator.clipboard){
+navigator.clipboard.writeText(text).then(()=>btn.textContent="✅ Copié !");
+}else{
+btn.textContent="Sélectionne le texte pour le copier";
+}
 }
 </script>
 </body>
