@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDEA RADAR</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100e19;color:white;font-family:Arial,sans-serif;padding:22px}
+header{font-size:25px;font-weight:900;color:#a78bfa;margin:12px 0 35px}
+h1{font-size:34px;line-height:1.1}
+p{color:#aaa}
+.panel{background:#211d30;padding:20px;border-radius:18px;margin:20px 0}
+label{display:block;margin:12px 0 8px}
+select,button{width:100%;padding:15px;border-radius:11px;border:0;font-size:16px}
+select{background:#342d49;color:white}
+button{background:#8b5cf6;color:white;font-weight:bold;margin-top:15px}
+.idea{background:#211d30;padding:17px;border-radius:14px;margin:14px 0}
+.idea h3{color:#c4b5fd}
+.small{font-size:13px;color:#aaa}
+</style>
+</head>
+<body>
+<header>◈ IDEA RADAR</header>
+<p class="small">TON ASSISTANT DE CRÉATION TIKTOK</p>
+<h1>Trouve ta prochaine vidéo virale.</h1>
+<p>Des idées et des scripts pour tes vidéos gaming.</p>
+<div class="panel">
+<label for="game">Choisis ton jeu</label>
+<select id="game">
+<option>Fortnite</option>
+<option>Roblox</option>
+<option>Minecraft</option>
+<option>Brawl Stars</option>
+</select>
+<button onclick="generate()">GÉNÉRER MES IDÉES</button>
+</div>
+<div id="results"></div>
+<script>
+const concepts=[
+["Le défi impossible","Tente un défi que très peu de joueurs réussissent."],
+["3 erreurs à éviter","Présente trois erreurs que font souvent les débutants."],
+["Le secret caché","Montre une astuce peu connue dans le jeu."],
+["Avant / après","Compare un joueur débutant et un joueur expérimenté."],
+["Le test ultime","Teste une technique populaire et donne ton verdict."],
+["Tu préfères quoi ?","Propose deux choix difficiles à ta communauté."],
+["Le meilleur conseil","Donne une astuce utile en moins de 20 secondes."],
+["Le moment incroyable","Présente une action surprenante de ta partie."],
+["Mythe ou réalité ?","Vérifie une affirmation connue sur le jeu."],
+["Le classement","Classe trois objets, personnages ou stratégies."]
+];
+function generate(){
+const game=document.getElementById("game").value;
+const box=document.getElementById("results");
+box.innerHTML="<h2>TES 10 IDÉES POUR "+game.toUpperCase()+"</h2>";
+concepts.forEach((item,i)=>{
+const hook="Tu fais sûrement cette erreur sur "+game+" !";
+const script=hook+" Aujourd'hui, je te montre : "+item[1]+" Abonne-toi pour d'autres astuces.";
+const div=document.createElement("div");
+div.className="idea";
+const title=document.createElement("h3");
+title.textContent=(i+1)+". "+item[0];
+const desc=document.createElement("p");
+desc.textContent=item[1];
+const hookText=document.createElement("p");
+hookText.innerHTML="<b>HOOK :</b> "+hook;
+const scriptText=document.createElement("p");
+scriptText.innerHTML="<b>SCRIPT :</b> "+script;
+const copy=document.createElement("button");
+copy.textContent="COPIER LE SCRIPT";
+copy.onclick=()=>{
+if(navigator.clipboard && navigator.clipboard.writeText){
+navigator.clipboard.writeText(script).then(()=>copy.textContent="COPIÉ !");
+}else{copy.textContent="Copie non disponible";}
+};
+div.append(title,desc,hookText,scriptText,copy);
+box.appendChild(div);
+});
+}
+</script>
+</body>
+</html>
